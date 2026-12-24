@@ -62,7 +62,7 @@ export default function StudioCommands({ theme, setTheme, toggleSidebar, openAss
     event.preventDefault(); const command = input.trim().toLowerCase(); setInput('');
     if (command === 'clear') { setOutput(''); return; }
     if (command === 'help') { setOutput('whoami · home · projects · security · services · tools · workflows · about · contact · resume · theme · clear'); return; }
-    if (command === 'whoami') { setOutput('Joel Laggui Jr. | Full-stack developer & security researcher | Philippines'); return; }
+    if (command === 'whoami') { setOutput('Joel Laggui Jr. | Philippines'); return; }
     if (command === 'security') { navigate('/projects?category=security'); setTerminal(false); return; }
     if (command === 'workflows' || command === 'skills') { navigate('/tools?view=skills'); return; }
     if (command === 'theme') { setSettings(true); setOutput('Choose an appearance in Settings.'); return; }

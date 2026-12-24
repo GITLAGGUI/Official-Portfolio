@@ -128,6 +128,15 @@ for (const theme of catalog.themes) {
   assert.equal(gif.subarray(0,6).toString(), 'GIF89a');
   assert.ok(gif.includes('NETSCAPE2.0'), theme.id + ' should loop');
 }
+// Keep gallery traffic out of the landing route and render WebGL only on demand.
+const landing = source('src/pages/HomePage.tsx');
+const projectsSource = source('src/pages/ProjectsPage.tsx');
+assert.doesNotMatch(landing, /ProjectCard|ProjectPreview|ToolsStrip|<video/);
+assert.match(landing, /<WorkstationView/);
+assert.match(projectsSource, /<ToolsStrip compact featured/);
+assert.match(projectsSource, /<ProjectCard/);
+assert.match(hero, /frameloop="demand"/);
+assert.ok(fs.existsSync('public/assets/workstation/dusk.svg'));
 const oldImages=featured.reduce((count,project)=>count+Math.min(3,1+(project.gallery?.length??0)),0);
-console.log(`PASS: video posters ${oldImages} -> ${featured.length} Home image layers; 100 pointer events -> 1 scheduled layout read; Data Saver blocks preview downloads; offscreen playback/slideshows pause.`);
+console.log(`PASS: video posters ${oldImages} -> ${featured.length} featured project image layers; 100 pointer events -> 1 scheduled layout read; Data Saver blocks preview downloads; offscreen playback/slideshows pause.`);
 console.log('PASS: batched parallax reads, sustained-frame DPR adaptation, inactive renderer, 1x ambient buffer, cached gradient and animation cleanup. Synthetic timings, not measured device FPS.');

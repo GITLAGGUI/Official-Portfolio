@@ -118,6 +118,6 @@ export default function App() {
     </div>
     <footer className="status-bar"><div><FiCode /> portfolio <span>·</span><span>Philippines, GMT+8</span></div><div><VisitCount enabled={!loading} /><span>{themes.find((item) => item.id === theme)?.name}</span></div></footer>
     <JoelAssistant open={assistant} onClose={() => setAssistant(false)} />
-    <CursorTrail /><MotionOrchestrator region={scrollRef} route={location.pathname} enabled={!loading} />
+    {location.pathname === '/' ? <CursorTrail /> : <MotionOrchestrator region={scrollRef} route={location.pathname} enabled={!loading} />}
   </div></>;
 }

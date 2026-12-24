@@ -10,7 +10,7 @@ export default function PageSkeleton({ path }: { path: string }) {
     <div aria-hidden="true">
       {home && <Block kind="skeleton-workbench" />}
       <div className={home ? 'skeleton-hero' : 'skeleton-heading'}><div><Block kind="skeleton-caption" /><Block kind="skeleton-heading-line" /><Block kind="skeleton-heading-line skeleton-short" /><Block kind="skeleton-button" /></div>{home && <Block kind="skeleton-portrait" />}</div>
-      {home || tiles ? <><div className="skeleton-filters">{!home && Array.from({ length: 4 }, (_, i) => <Block key={i} kind="skeleton-chip" />)}</div><div className={`skeleton-grid ${home ? 'skeleton-grid--home' : ''}`}>{Array.from({ length: home ? 4 : 6 }, (_, i) => <Card key={i} />)}</div></> : <div className={`skeleton-columns ${detail ? 'skeleton-columns--detail' : ''}`}><div><Block kind="skeleton-media" /><Block kind="skeleton-title" /><Block /><Block /></div><div>{Array.from({ length: path === '/contact' ? 4 : 3 }, (_, i) => <Block key={i} kind={path === '/contact' ? 'skeleton-field' : ''} />)}<Block kind="skeleton-button" /></div></div>}
+      {home ? null : tiles ? <><div className="skeleton-filters">{Array.from({ length: 4 }, (_, i) => <Block key={i} kind="skeleton-chip" />)}</div><div className="skeleton-grid">{Array.from({ length: 6 }, (_, i) => <Card key={i} />)}</div></> : <div className={`skeleton-columns ${detail ? 'skeleton-columns--detail' : ''}`}><div><Block kind="skeleton-media" /><Block kind="skeleton-title" /><Block /><Block /></div><div>{Array.from({ length: path === '/contact' ? 4 : 3 }, (_, i) => <Block key={i} kind={path === '/contact' ? 'skeleton-field' : ''} />)}<Block kind="skeleton-button" /></div></div>}
     </div>
   </div>;
 }

@@ -1,0 +1,16 @@
+.about-page .about-intro p:not(.eyebrow) {
+  max-width: 68ch;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.65;
+}
+
+.about-page .portrait--about img { object-position: 50% 27%; }
+
+@media (max-width: 767px) {
+  .about-page .about-intro { gap: 20px; }
+  .about-page .about-intro__portrait { height: clamp(180px, 54vw, 270px); }
+  .about-page .about-intro h1 { margin-bottom: 12px; }
+  .about-page .about-disciplines > div:last-child { grid-template-columns: 1fr; }
+  .about-page .about-disciplines > div:last-child > a { padding: 14px 0; }
+  .about-page .about-disciplines h3 { font-size: 14px; }
+}

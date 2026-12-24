@@ -1,4 +1,4 @@
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import { PerspectiveCamera, type Mesh } from 'three';
 import { makeWorkstation } from './workstation';
@@ -9,7 +9,14 @@ type Props = { view: View; accent: string; active: boolean };
 
 function Machine({ view, accent, active }: Props) {
   const model = useMemo(() => makeWorkstation(accent), [accent]);
-  const rotation = useRef({ yaw: .5, pitch: .345, time: 0 });
+  const rotation = useRef({ yaw: .5, pitch: .345 });
+  const invalidate = useThree(state => state.invalidate);
+  useEffect(() => {
+    if (!active) return;
+    view.invalidate = invalidate;
+    invalidate();
+    return () => { view.invalidate = undefined; };
+  }, [active, invalidate, view]);
   useEffect(() => () => {
     model.children.forEach(child => {
       const mesh = child as Mesh;
@@ -25,15 +32,19 @@ function Machine({ view, accent, active }: Props) {
     if (!(camera instanceof PerspectiveCamera) || !view.screen) return;
     const rot = rotation.current;
     const step = Math.min(.05, delta);
-    if (active) rot.time += step;
     const ease = 1 - Math.exp(-step * (view.dragging ? 22 : 7));
-    const yaw = view.angle + view.x * .16 + (view.dragging ? 0 : .12*Math.sin(rot.time*.7));
-    rot.yaw += (yaw - rot.yaw) * ease;
-    rot.pitch += (.345 + view.y*.09 - rot.pitch) * ease;
-    const travel = Math.min(1,view.progress / .82);
-    const zoom = travel * travel;
-    const yawToFront = Math.atan2(Math.sin(rot.yaw), Math.cos(rot.yaw)) * (1-travel);
-    aim(camera, yawToFront, rot.pitch * (1-travel), zoom);
+    const yaw = view.angle + view.x * .16;
+    const pitch = .345 + view.y * .09;
+    const remaining = Math.abs(yaw - rot.yaw) + Math.abs(pitch - rot.pitch);
+    if (active && remaining > .0005) {
+      rot.yaw += (yaw - rot.yaw) * ease;
+      rot.pitch += (pitch - rot.pitch) * ease;
+      invalidate();
+    } else {
+      rot.yaw = yaw;
+      rot.pitch = pitch;
+    }
+    aim(camera, rot.yaw, rot.pitch, 0);
     view.screen.style.visibility = camera.position.z > 1.22 ? 'visible' : 'hidden';
     view.screen.style.transform = 'matrix3d(' + projectGlass(camera,960,800).join(',') + ')';
     if (view.stage && view.stage.dataset.ready !== 'true') view.stage.dataset.ready='true';
@@ -59,8 +70,8 @@ function FrameBudget({ active }: { active: boolean }) {
 }
 
 export default function HeroScene(props: Props) {
-  const density = matchMedia('(pointer:coarse)').matches ? .75 : 1.25;
-  return <Canvas resize={{offsetSize:true}} frameloop={props.active ? 'always' : 'demand'} dpr={[.75,density]}
+  const density = matchMedia('(pointer:coarse)').matches ? .625 : 1.25;
+  return <Canvas resize={{offsetSize:true}} frameloop="demand" dpr={[.625,density]}
     camera={{ fov:32, near:.1, far:60 }} gl={{ alpha:true, antialias:true, powerPreference:'low-power' }}>
     <FrameBudget active={props.active} />
     <hemisphereLight args={['#e1f0ff','#aca187',1.4]} />

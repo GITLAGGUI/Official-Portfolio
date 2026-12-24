@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { ThemeId } from '../data/themes';
 import useMotionVisibility from './useMotionVisibility';
 
-/** One ambient field covers the entire landing canvas, including the work grid. */
+/** The landing canvas sits behind the workstation. */
 export default function LandingBackdrop({ theme }: { theme: ThemeId }) {
   const ref = useRef<HTMLDivElement>(null); const canvasRef = useRef<HTMLCanvasElement>(null);
   const active = useMotionVisibility(ref);
@@ -72,7 +72,7 @@ export default function LandingBackdrop({ theme }: { theme: ThemeId }) {
     const tick = (now: number) => { if (now - last >= 1000 / 30) { phase += Math.min((now - last) / 1000, .05); last = now; draw(); } frame = requestAnimationFrame(tick); };
     const move = (event: PointerEvent) => { if (event.pointerType !== 'mouse') return; pointer.x = event.clientX / innerWidth * 2 - 1; pointer.y = event.clientY / innerHeight * 2 - 1; };
     const observer = new ResizeObserver(resize); observer.observe(host); resize();
-    // Keep the grid on a single painted layer while the cube and videos move.
+    // Keep the grid on a single painted layer behind the interactive monitor.
     if (active && !coarse && theme !== 'studio') {
       frame = requestAnimationFrame(tick);
       window.addEventListener('pointermove', move, { passive: true });

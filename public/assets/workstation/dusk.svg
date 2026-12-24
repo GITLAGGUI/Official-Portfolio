@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 115" shape-rendering="crispEdges">
+  <title>Pixel sunset over the bay</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#191841"/><stop offset=".35" stop-color="#593883"/>
+      <stop offset=".65" stop-color="#d55587"/><stop offset=".9" stop-color="#ff9164"/><stop offset="1" stop-color="#ffca77"/>
+    </linearGradient>
+    <linearGradient id="bay" x2="0" y2="1">
+      <stop stop-color="#df6e84"/><stop offset=".4" stop-color="#553679"/><stop offset="1" stop-color="#141735"/>
+    </linearGradient>
+    <pattern id="lights" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#5de1e6" d="M2 1h2v1H2zm4 0h3v1H6zM2 8h3v1H2z"/>
+      <path fill="#ee8f96" d="M1 4h5v1H1zm6 4h2v1H7zM3 11h3v1H3z"/>
+    </pattern>
+    <path id="town" d="M0 47h7v3h4V36h6v3h3v27h3V54h6v-3h2v3h3v12h6V50h3v-6h5v6h3v16h3V56h5v10h2v-5h5v8h7v5H0zM112 74v-9h6V54h7v7h3V39h2v-5h5v5h3v19h2V47h11v8h3V32h6v42Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h160v76H0z"/>
+  <path fill="#ffe6b0" d="M16 11h1v1h-1zm16 22h1v1h-1zm21-16h2v1h-2zm57 7h1v1h-1zm20-10h1v1h-1zM73 8h1v1h-1zm74 23h1v1h-1zM39 7h1v1h-1zM6 26h2v1H6zM62 26h1v1h-1z"/>
+  <path fill="#a9fffa" d="M35 16h1v2h2v1h-2v2h-1v-2h-2v-1h2zM118 8h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+  <path fill="#fff6a5" d="M84 23h12v1h4v2h3v2h3v3h2v4h2v4h1v5H69v-5h1v-4h2v-4h2v-3h3v-2h3v-2h4zM69 46h42v4H69zm2 6h38v3H71zm3 6h32v2H74z"/>
+  <path fill="#fca3a2" d="M0 31h20v-3h11v2h5v2h11v1H0zM52 41h27v1H52zM98 38h14v-3h5v-2h12v2h9v3h22v2H98zM88 48h33v1H88z"/>
+  <path fill="#9e4779" d="M0 56h26v-2h9v6h16v-4h7v-2h5v3h6v4h6v3h5v2h12v-3h6v-4h5v-2h6v-5h5v4h5v3h9v-9h32v26H0z"/>
+  <path fill="#513565" d="M0 59h42v3h21v3h5v2h14v4h7v-2h9v-3h7v-4h17v-4h38v18H0z"/>
+  <path fill="#271d4c" d="M13 25h1v14h-1zM44 31h1v16h-1zM132 18h1v20h-1z"/>
+  <use href="#town" fill="#241b46"/><use href="#town" fill="url(#lights)" opacity=".75"/>
+  <path fill="#81ffff" d="M11 37h6v1h-6zM128 39h10v1h-10zm4-21h1v2h-1z"/>
+  <path fill="url(#bay)" d="M0 74h160v41H0z"/>
+  <path fill="#ffc278" d="M74 74h30v1H74zm9 2h27v1H83zm-7 2h24v2H76zm5 4h15v1H81zm5 3h15v1H86zm-8 3h15v1H78zm13 3h6v1h-6z"/>
+  <path fill="#afa6fb" d="M0 77h50v1H0zm21 3h14v1H21zm23 2h17v1H44zm12 4h14v1H56zm63-9h33v1h-33zm-12 4h20v1h-20zm6 5h21v1h-21zM65 92h17v1H65z"/>
+  <path fill="#110f29" d="M0 52h10v4h5v20h3V63h6v-4h9v15h5v13h7v8h79V70h9v-6h16V45h11v70H0z"/>
+  <path fill="#5afaf2" d="M21 67h3v2h-3zm6 0h3v2h-3zm-6 5h3v2h-3zm6 6h3v2h-3zm109-10h8v1h-8zm0 4h8v1h-8zm0 4h8v1h-8zm-9 10h4v1h-4z"/>
+  <path fill="#f29b9e" d="M0 94h160v2H0z"/>
+  <path fill="#0a0a20" d="M0 96h160v19H0zM46 96v-5h4v-8h2v-5h2v-4h-3V59h2v2h2v2h3v2h7v-2h3v-2h2v-2h2v14h-2v3h-3v6h2v4h2v10z"/>
+  <path fill="#f7b277" d="M70 59h2v14h-2zm-3 14h3v3h-3zm-2 3h2v6h-2zm2 6h2v4h-2zm2 4h2v7h-2z"/>
+  <path fill="#61497f" d="M48 98h17v2H48zm-6 2h6v2h-6zm-3 2h4v5h-4zm4 4h9v2h-9z"/>
+</svg>
