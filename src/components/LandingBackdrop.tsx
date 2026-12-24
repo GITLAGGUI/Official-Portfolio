@@ -44,7 +44,7 @@ export default function LandingBackdrop({ theme }: { theme: ThemeId }) {
         const point = points[i]; const speed = theme === 'monokai' ? 13 : theme === 'nord' ? 4 : 2;
         const x = (point.x * width + Math.sin(phase * .12 * point.speed + point.y * 8) * 22 + pointer.x * (5 + point.size * 4) + (theme === 'nord' ? phase * 4 : 0) + width * 100) % width;
         const y = (point.y * height + (theme === 'nord' ? 1 : -1) * phase * point.speed * speed + pointer.y * 8 + height * 100) % height;
-        ctx.fillStyle = theme === 'studio' ? '#e6c690' : color; ctx.strokeStyle = color;
+        ctx.fillStyle = color; ctx.strokeStyle = color;
         ctx.globalAlpha = (light ? .16 : .31) * (.65 + Math.sin(phase * .3 + point.x * 13) * .35);
         if (theme === 'rose') {
           ctx.save(); ctx.translate(x, y); ctx.rotate(phase * .09 + i); ctx.beginPath(); ctx.ellipse(0, 0, point.size * 2.8, point.size, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
@@ -66,13 +66,17 @@ export default function LandingBackdrop({ theme }: { theme: ThemeId }) {
       const pixelsWide = Math.round(width * dpr), pixelsHigh = Math.round(height * dpr);
       if (canvas.width !== pixelsWide || canvas.height !== pixelsHigh) { canvas.width = pixelsWide; canvas.height = pixelsHigh; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (theme === 'studio') { beam = ctx.createRadialGradient(width * .06, 0, 0, width * .06, 0, height * .85); beam.addColorStop(0, '#e9ba6c'); beam.addColorStop(1, 'transparent'); }
+      if (theme === 'studio') { beam = ctx.createRadialGradient(width * .06, 0, 0, width * .06, 0, height * .85); beam.addColorStop(0, color); beam.addColorStop(1, 'transparent'); }
       draw();
     };
     const tick = (now: number) => { if (now - last >= 1000 / 30) { phase += Math.min((now - last) / 1000, .05); last = now; draw(); } frame = requestAnimationFrame(tick); };
     const move = (event: PointerEvent) => { if (event.pointerType !== 'mouse') return; pointer.x = event.clientX / innerWidth * 2 - 1; pointer.y = event.clientY / innerHeight * 2 - 1; };
     const observer = new ResizeObserver(resize); observer.observe(host); resize();
-    if (active) { frame = requestAnimationFrame(tick); window.addEventListener('pointermove', move, { passive: true }); }
+    // Keep the grid on a single painted layer while the cube and videos move.
+    if (active && !coarse && theme !== 'studio') {
+      frame = requestAnimationFrame(tick);
+      window.addEventListener('pointermove', move, { passive: true });
+    }
     return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener('pointermove', move); };
   }, [active, theme]);
   return <div ref={ref} className={`landing-backdrop ${active ? 'is-active' : ''}`} aria-hidden="true"><div className="ambient-grid" /><div className="ambient-orb ambient-orb--one" /><div className="ambient-orb ambient-orb--two" /><div className="ambient-orb ambient-orb--three" /><canvas ref={canvasRef} /></div>;

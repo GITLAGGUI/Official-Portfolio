@@ -1,5 +1,5 @@
 export const themes = [
-  { id: 'studio', name: 'Studio Dark', colors: ['#0b0c0f', '#c1d9e8', '#e5e7eb'], portrait: '/assets/profile/joel-profile.webp', avatar: '/assets/profile/themes/studio-avatar.webp', preview: '/assets/profile/themes/studio-preview.webp' },
+  { id: 'studio', name: 'Terminal Dark', colors: ['#080f11', '#64f5b0', '#e5e7eb'], portrait: '/assets/profile/joel-profile.webp', avatar: '/assets/profile/themes/studio-avatar.webp', preview: '/assets/profile/themes/studio-preview.webp' },
   { id: 'dracula', name: 'Dracula', colors: ['#282a36', '#bd93f9', '#ff79c6'], portrait: '/assets/profile/themes/dracula.webp', avatar: '/assets/profile/themes/dracula-avatar.webp', preview: '/assets/profile/themes/dracula-preview.webp' },
   { id: 'github', name: 'GitHub Dark', colors: ['#0d1117', '#80c996', '#c9d1d9'], portrait: '/assets/profile/themes/github.webp', avatar: '/assets/profile/themes/github-avatar.webp', preview: '/assets/profile/themes/github-preview.webp' },
   { id: 'monokai', name: 'Monokai', colors: ['#272822', '#e6cf75', '#a6e22e'], portrait: '/assets/profile/themes/monokai.webp', avatar: '/assets/profile/themes/monokai-avatar.webp', preview: '/assets/profile/themes/monokai-preview.webp' },

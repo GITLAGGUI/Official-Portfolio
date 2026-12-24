@@ -7,7 +7,7 @@ const source = (file) => fs.readFileSync(file, 'utf8');
 const compile = (text) => ts.transpileModule(text, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
 const find = (tree, type) => { if (!tree || typeof tree !== 'object') return []; return [...(tree.type === type ? [tree] : []), ...[tree.props?.children].flat(Infinity).flatMap((child) => find(child, type))]; };
 
-function preview({ clip = true, saveData = false, wide = true, intent = true } = {}) {
+function preview({ clip = true, saveData = false, wide = true } = {}) {
   const slots = [], effects = [], pending = [], frames = new Map(), intervals = new Map();
   let cursor = 0, sequence = 0, active = true, reads = 0, plays = 0, pauses = 0;
   const react = {
@@ -17,11 +17,16 @@ function preview({ clip = true, saveData = false, wide = true, intent = true } =
   };
   const element = { style: {}, parentElement: { getBoundingClientRect() { reads++; return { left:0, top:0, width:100, height:100 }; } } };
   const player = { src:'', getAttribute: () => player.src, play: () => { plays++; return Promise.resolve(); }, pause: () => { pauses++; } };
-  const dependencies = (name) => name === 'react' ? react : name.includes('projectPreviews.json') ? { default: JSON.parse(fs.readFileSync('src/data/projectPreviews.json', 'utf8')) } : name.includes('useMediaQuery') ? { default: () => wide } : name.includes('useMotionVisibility') ? { default: () => active } : require(name);
+  const motion = {};
+  new Function('require','exports','navigator',compile(source('src/components/useMotionVisibility.ts')))(
+    (name) => name === 'react' ? { useState: () => [active ? 'active' : 'hidden'], useEffect() {} } : { useMotionSettings: () => ({paused:false}) },
+    motion, {connection:{saveData}}
+  );
+  const dependencies = (name) => name === 'react' ? react : name.includes('projectPreviews.json') ? { default: JSON.parse(fs.readFileSync('src/data/projectPreviews.json', 'utf8')) } : name.includes('useMediaQuery') ? { default: () => wide } : name.includes('useMotionVisibility') ? motion : require(name);
   const exports = {};
   new Function('require','exports','navigator','requestAnimationFrame','cancelAnimationFrame','setInterval','clearInterval', compile(source('src/components/ProjectPreview.tsx')))(dependencies, exports, { connection:{saveData} }, (fn) => { frames.set(++sequence,fn); return sequence; }, (id) => frames.delete(id), (fn) => { intervals.set(++sequence,fn); return sequence; }, (id) => intervals.delete(id));
-  const project = { hero:'/hero.webp', heroAlt:'Project', title:'Project', gallery:[{src:'/one.webp'},{src:'/two.webp'}], ...(clip ? {previewVideo:'/demo.mp4'} : {}) };
-  const render = () => { cursor = 0; const tree = exports.default({project,intent}); tree.ref.current = element; find(tree,'video').forEach((node) => { node.ref.current = player; }); pending.splice(0).forEach((run) => run()); return tree; };
+  const project = { hero:'/hero.webp', heroAlt:'Project', title:'Project', gallery:[{src:'/one.webp'},{src:'/two.webp'}], ...(clip ? {previewVideo:'/demo.mp4',mobilePreviewVideo:'/mobile.mp4'} : {}) };
+  const render = () => { cursor = 0; const tree = exports.default({project}); tree.ref.current = element; find(tree,'video').forEach((node) => { node.ref.current = player; }); pending.splice(0).forEach((run) => run()); return tree; };
   return { render, setActive: (value) => { active=value; }, frames, intervals, element, player, reads:()=>reads, plays:()=>plays, pauses:()=>pauses, cleanup:()=>effects.forEach((effect)=>effect?.cleanup?.()) };
 }
 const video = preview(); let tree = video.render();
@@ -36,8 +41,14 @@ tree.props.onPointerLeave({currentTarget:video.element}); assert.equal(video.fra
 video.setActive(false); tree=video.render(); assert.ok(video.pauses()>=1);
 tree.props.onPointerMove({pointerType:'mouse',clientX:50,clientY:50,currentTarget:video.element}); assert.equal(video.frames.size,0); video.cleanup();
 const saver=preview({saveData:true}); saver.render(); assert.equal(saver.plays(),0); assert.equal(saver.player.src,''); saver.cleanup();
-const resting=preview({intent:false}); resting.render(); assert.equal(resting.plays(),0); assert.equal(resting.player.src,'','Desktop cards wait for hover or focus'); resting.cleanup();
-const mobile=preview({wide:false}); mobile.render(); assert.equal(mobile.plays(),0); assert.equal(mobile.player.src,'','Mobile cards must not download videos'); mobile.cleanup();
+const mobile=preview({wide:false});
+mobile.setActive(false); mobile.render(); assert.equal(mobile.player.src,'','Offscreen cards should not download videos');
+mobile.setActive(true); const media = find(mobile.render(),'video')[0];
+assert.equal(mobile.player.src,'/mobile.mp4','Narrow screens should load the lighter preview');
+assert.ok(media.props.muted && media.props.playsInline && media.props.loop);
+assert.equal(mobile.plays(),1,'In-view mobile cards play without hover');
+mobile.setActive(false); mobile.render(); assert.equal(mobile.pauses(),1);
+mobile.setActive(true); mobile.render(); assert.equal(mobile.plays(),2); mobile.cleanup();
 const gallery=preview({clip:false}); assert.equal(find(gallery.render(),'img').length,3); assert.equal(gallery.intervals.size,1); gallery.setActive(false); gallery.render(); assert.equal(gallery.intervals.size,0); gallery.cleanup();
 
 // Execute the real adaptive renderer callback with synthetic frame timings.
@@ -52,6 +63,29 @@ function budget(active=true) {
 const steady=budget(); steady.step(1/60,180); steady.step(.3,1); assert.equal(steady.changes.length,0);
 const slow=budget(); slow.step(1/30,180); assert.deepEqual(slow.changes,[1.25,1]);
 const stopped=budget(false); stopped.step(1/30,180); assert.equal(stopped.changes.length,0);
+
+// Validate the four monitor corners in all prerendered camera positions.
+const three = require('three');
+const geometry = source('src/components/workstation.ts').match(/export const glass = (.*);/)[1];
+const cameraApi = {};
+new Function('require','exports',compile(source('src/components/workstation-camera.ts')))(
+  name => name === 'three' ? three : {glass: new Function('return '+geometry)()},cameraApi);
+const angles=JSON.parse(source('src/data/monitor.json'));
+const camera=new three.PerspectiveCamera(32,1.2,.1,60);
+assert.equal(angles.length,13);
+for(const [index,values] of angles.entries()){
+  const img=fs.readFileSync('public/assets/workstation/'+index+'.webp');
+  assert.equal(img.subarray(8,12).toString(),'WEBP');
+  cameraApi.aim(camera,-.6+index*.1,.345,0);
+  const live = new three.Matrix4().fromArray(cameraApi.projectGlass(camera,960,800));
+  const poster = new three.Matrix4().fromArray(values);
+  assert.notEqual(live.determinant(),0);
+  for(const x of [0,640]) for(const y of [0,458]){
+    const corner = new three.Vector3(x,y,0);
+    assert.ok(corner.clone().applyMatrix4(live).distanceTo(corner.applyMatrix4(poster))<.05);
+  }
+}
+console.log('PASS: portrait alignment across all 13 workstation angles.');
 
 // Execute App's scroll update and verify all layout reads precede style writes.
 const app=source('src/App.tsx');
@@ -73,12 +107,27 @@ const exports={};
 new Function('require','exports','ResizeObserver','getComputedStyle','devicePixelRatio','matchMedia','window','requestAnimationFrame','cancelAnimationFrame',compile(source('src/components/LandingBackdrop.tsx')))((name)=>name==='react'?{useRef:()=>({current:reference++===0?host:canvas}),useEffect:(fn)=>{cleanup=fn();}}:name.includes('useMotionVisibility')?{default:()=>true}:require(name),exports,class{constructor(fn){resized=fn;}observe(){}disconnect(){}},()=>({getPropertyValue:()=> '#c1d9e8'}),2,()=>({matches:false}),{addEventListener(){},removeEventListener(){}},(fn)=>{backgroundFrames.set(++backgroundFrame,fn);return backgroundFrame;},(id)=>backgroundFrames.delete(id));
 exports.default({theme:'studio'});
 assert.equal(canvas.width*canvas.height,1920*1080); assert.equal(gradients,1);
+assert.equal(backgroundFrames.size,0,'Default theme should not repaint the full canvas in a loop');
+resized(); assert.equal(gradients,2); cleanup();
+reference=0;
+exports.default({theme:'github'});
 for(let i=1;i<=120;i++){const [id,fn]=[...backgroundFrames.entries()][0];backgroundFrames.delete(id);fn(i*1000/60);}
-assert.equal(gradients,1,'The static studio glow must not allocate a new gradient each frame');
-resized(); assert.equal(gradients,2); cleanup(); assert.equal(backgroundFrames.size,0);
+assert.equal(gradients,2,'Animated themes should not allocate a new gradient each frame');
+cleanup(); assert.equal(backgroundFrames.size,0);
 
 const data={};new Function('exports',compile(source('src/data/projects.ts')))(data);
 const featured=data.projects.filter((project)=>['riceguardai','leadmaps','video-editing'].includes(project.slug));
+for (const project of featured) {
+  const size = url => fs.statSync('public' + url).size;
+  assert.ok(size(project.mobilePreviewVideo) > 0 && size(project.mobilePreviewVideo) < size(project.previewVideo));
+}
+const catalog = {};
+new Function('exports',compile(source('src/data/themes.ts')))(catalog);
+for (const theme of catalog.themes) {
+  const gif = fs.readFileSync('public/assets/profile/themes/' + theme.id + '.gif');
+  assert.equal(gif.subarray(0,6).toString(), 'GIF89a');
+  assert.ok(gif.includes('NETSCAPE2.0'), theme.id + ' should loop');
+}
 const oldImages=featured.reduce((count,project)=>count+Math.min(3,1+(project.gallery?.length??0)),0);
 console.log(`PASS: video posters ${oldImages} -> ${featured.length} Home image layers; 100 pointer events -> 1 scheduled layout read; Data Saver blocks preview downloads; offscreen playback/slideshows pause.`);
 console.log('PASS: batched parallax reads, sustained-frame DPR adaptation, inactive renderer, 1x ambient buffer, cached gradient and animation cleanup. Synthetic timings, not measured device FPS.');

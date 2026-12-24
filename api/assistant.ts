@@ -100,13 +100,15 @@ const publicProfileContext = {
   name: "Joel Laggui Jr.",
   location: "Philippines",
   email: "jlaggui47@gmail.com",
-  roles: ["Computer scientist", "Full-stack developer", "AI automation builder", "Data and AI project developer"],
+  roles: ["Security researcher", "Computer scientist", "Full-stack developer", "AI automation builder", "Data and AI project developer"],
   experienceYears: 3,
   certificates: [
     "TRON 2026 Cyber Defense Exercise Qualifiers - Team Leader, Certificate of Participation",
     "TRON 2026 Cyber Defense Exercise Qualifiers - 3rd Place School, ISU Cabagan, Team ISUC-CompSci",
   ],
   services: [
+    "Web and API access control reviews, bug bounty reporting and retesting",
+    "Python web scraping and HTML parsing",
     "Responsive websites and web applications",
     "Internal tools and workflow automation",
     "n8n and OpenClaw systems with human review gates",
@@ -122,6 +124,7 @@ const publicProfileContext = {
     'Next.js', 'PostgreSQL', 'Azure', 'Docker', 'MCP', 'OpenSEO', 'Google Search Console', 'FFmpeg', 'HyperFrames', 'ElevenLabs',
   ],
   additionalWork: [
+    "Team 404, Cyber Ex CTF 2026: threat hunting with Zeek and DNS records, incident timeline and executive reporting",
     "Hotplate", "Prostate Cancer Risk Analysis Dashboard", "ISU Lost & Found System",
     "TopShoppe E-commerce", "PinoyAI CLI", "Maria Lourdes Mansion", "Eskwelahan.ph",
     "Interactive Power BI Dashboard",

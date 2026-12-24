@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#063d69"/><stop offset="1" stop-color="#090f18"/></radialGradient>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 16v8m-4-4h8" stroke="#65deff" opacity=".33" stroke-width="2"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h1000v620H0z"/><path fill="url(#grid)" d="M0 0h1000v620H0z"/>
+<g stroke="#65deff" stroke-width="2" fill="none">
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(0 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(5 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(10 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(15 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(20 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(25 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(30 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(35 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(40 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(45 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(50 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(55 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(60 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(65 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(70 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(75 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(80 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(85 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(90 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(95 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(100 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(105 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(110 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(115 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(120 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(125 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(130 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(135 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(140 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(145 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(150 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(155 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(160 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(165 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(170 500 310)" opacity=".64"/>
+<ellipse cx="500" cy="310" rx="321" ry="112" transform="rotate(175 500 310)" opacity=".64"/>
+
+<path d="M40 100V40h60m800 0h60v60M40 520v60h60m800 0h60v-60M100 310h140m520 0h140"/>
+</g>
+<text x="500" y="341" font-size="96" font-family="monospace" font-weight="bold" fill="#dffaff" text-anchor="middle">404</text>
+</svg>

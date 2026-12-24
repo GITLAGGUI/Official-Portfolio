@@ -38,13 +38,14 @@ export type ProjectCaseStudy = {
   gallery?: ProjectGalleryItem[];
   videos?: { src: string; poster: string; title: string }[];
   previewVideo?: string;
+  mobilePreviewVideo?: string;
 };
 
 export const projects: ProjectCaseStudy[] = [
   {
     slug: 'sitio-alto-resort', title: 'Sitio Alto Resort', shortTitle: 'Sitio Alto',
-    subtitle: 'Booking requests, availability & owner operations',
-    summary: 'A resort booking demo that connects venue discovery, six-hour slot selection and a structured request to an owner workspace.',
+    subtitle: 'Resort bookings and an owner calendar',
+    summary: 'Guests choose a venue and a six-hour time slot. The owner reviews each request and checks for scheduling conflicts.',
     category: 'Web product', role: 'UI design & development', year: '2026', status: 'Live demo', featured: true, accent: 'sage',
     hero: '/assets/projects/sitio-alto/home.webp', heroAlt: 'Sitio Alto Resort live demo with venue photos and availability search',
     stack: ['JavaScript', 'HTML', 'CSS', 'Responsive UI', 'Vercel'],
@@ -60,13 +61,14 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: 'leadmaps', title: 'LeadMaps', shortTitle: 'LeadMaps', subtitle: 'Business research workspace & collection API',
-    summary: 'Find, organize and export business records from one focused workspace.', category: 'SaaS', role: 'Product design & full-stack development', year: '2026', status: 'Private beta', featured: true, accent: 'amber',
+    summary: 'Search for businesses, save lists and export records as CSV, Excel or JSON.', category: 'SaaS', role: 'Product design & full-stack development', year: '2026', status: 'Private beta', featured: true, accent: 'amber',
     hero: '/assets/projects/leadmaps/product.webp', heroAlt: 'LeadMaps business research workspace',
     previewVideo: '/assets/projects/leadmaps/demo.mp4',
+    mobilePreviewVideo: '/assets/projects/leadmaps/demo-mobile.mp4',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Azure', 'Docker', 'REST API', 'Webhooks', 'MCP'],
     links: [{ label: 'Live site', href: 'https://leadmaps.live' }],
-    challenge: 'Business research needs clean records and a clear route from collection to a usable export.',
-    approach: ['Built isolated workspaces, a durable collection queue, and CSV, Excel and JSON exports.', 'Connected the workflow through scoped API keys, signed webhooks and an MCP bridge.'],
+    challenge: 'A team may need to revisit the same business list across several sessions.',
+    approach: ['I built separate workspaces with a queue for collection jobs, saved lists and spreadsheet exports.', 'Connected the workflow through scoped API keys, signed webhooks and an MCP bridge.'],
     outcome: ['A working private beta with business research, saved lists and repeatable exports.'],
     videos: [{ src: '/assets/projects/leadmaps/demo.mp4', poster: '/assets/projects/leadmaps/product.webp', title: 'LeadMaps · Product walkthrough' }],
     gallery: [
@@ -76,12 +78,13 @@ export const projects: ProjectCaseStudy[] = [
   },
   {
     slug: 'video-editing', title: 'Video & Motion', shortTitle: 'Video & Motion', subtitle: 'Spatial product films & creator edits',
-    summary: 'Product storytelling and talking-head edits, with purposeful pacing, captions and sound.', category: 'Video & motion', role: 'Editing, motion graphics & sound', year: '2026', status: 'Selected edits', featured: true, accent: 'rose',
+    summary: 'A product film for LeadMaps and a captioned explainer for Broker Home Terms.', category: 'Video & motion', role: 'Editing, motion graphics & sound', year: '2026', status: 'Selected edits', featured: true, accent: 'rose',
     hero: '/assets/projects/leadmaps/leadmaps-v11-poster.webp', heroAlt: 'LeadMaps v11 spatial landscape product film',
     previewVideo: '/assets/projects/leadmaps/leadmaps-v11-preview.mp4',
+    mobilePreviewVideo: '/assets/projects/leadmaps/leadmaps-v11-preview-mobile.mp4',
     stack: ['FFmpeg', 'HyperFrames', 'Motion graphics', 'Sound design', 'Captions'], links: [],
-    challenge: 'Give real footage a clear rhythm and make spoken ideas easier to follow.',
-    approach: ['Built a spatial product film for LeadMaps and shaped a talking-head clip into a captioned creator edit.'],
+    challenge: 'In the LeadMaps film, camera moves guide the viewer through the product.',
+    approach: ['For the explainer I cut around the speaker’s phrasing and matched captions to the delivery.'],
     outcome: ['Finished edits that can be watched directly in this portfolio.'],
     videos: [
       { src: '/assets/projects/leadmaps/leadmaps-v11.mp4', poster: '/assets/projects/leadmaps/leadmaps-v11-poster.webp', title: 'LeadMaps v11 · Spatial product film' },
@@ -89,12 +92,53 @@ export const projects: ProjectCaseStudy[] = [
     ],
   },
   {
+    slug: 'bug-bounty',
+    title: 'Web & API Bug Bounty',
+    shortTitle: 'Bug Bounty',
+    subtitle: 'Who can read or change a record?',
+    summary: 'I check whether a web app and its API enforce the same permissions across accounts.',
+    category: 'Security',
+    role: 'Independent security researcher',
+    year: '2026',
+    status: 'Private reports',
+    featured: true,
+    accent: 'rose',
+    hero: '/assets/projects/security/bounty.svg',
+    heroAlt: 'Illustration for web and API access control research',
+    stack: ['Red teaming', 'API testing', 'Access control', 'Responsible disclosure'],
+    links: [],
+    challenge: 'An app can hide a button while its API still allows the action.',
+    approach: ['I compare the permissions each test account should have with the behavior I observe. My reports explain who is affected, include redacted evidence and suggest a fix.'],
+    outcome: ['Private reports with impact assessments and retest notes.'],
+    limitations: 'I keep program names, account data and technical evidence private.',
+  },
+  {
+    slug: 'team-404',
+    title: 'Team 404 · Cyber Ex CTF',
+    shortTitle: 'Team 404',
+    subtitle: 'Reconstructing an incident from network logs',
+    summary: 'I worked on threat hunting and network forensics with Team 404 from ISU Cabagan during Cyber Ex CTF 2026.',
+    category: 'Security',
+    role: 'Blue team member',
+    year: 'Dec 2026',
+    status: 'Competition',
+    featured: true,
+    accent: 'blue',
+    hero: '/assets/projects/security/team.svg',
+    heroAlt: 'Illustration for Team 404’s network forensics investigation',
+    stack: ['Threat hunting', 'Zeek', 'DNS', 'Network forensics', 'Blue team'],
+    links: [],
+    challenge: 'In Ground Zero and Operation False Assurance, our team had to establish what happened and when.',
+    approach: ['We matched DNS records with Zeek connection logs to build an incident timeline. We explained the evidence and its implications in an executive report.'],
+    outcome: ['An incident timeline and an executive report for the competition.'],
+  },
+  {
     slug: "skyglass-hillside-garden",
     title: "SkyGlass Hillside Garden",
     shortTitle: "SkyGlass",
-    subtitle: "Hospitality website and inquiry experience",
+    subtitle: "Venue gallery and booking inquiries",
     summary:
-      "A calm, image-led website that helps guests understand the venue, browse stays and packages, and send a structured visit request.",
+      "Guests can compare stays, browse event packages and send a booking inquiry to the venue.",
     category: "Web product",
     role: "Full-stack developer",
     year: "2026",
@@ -112,9 +156,9 @@ export const projects: ProjectCaseStudy[] = [
       },
     ],
     challenge:
-      "The venue needed more than a gallery. Visitors had to understand what they could book, whether the place suited their event, and what information to send before contacting the owner.",
+      "Guests planning an overnight stay need different details from someone planning an event.",
     approach: [
-      "Organized the experience around stay, celebrate, gallery, packages, availability, and FAQs.",
+      "I separated rooms and event packages, then linked both to an inquiry form so the owner can confirm availability.",
       "Used real venue imagery and short decision-focused copy instead of a long marketing page.",
       "Built a guided inquiry path that collects useful context without pretending to confirm a reservation.",
     ],
@@ -222,6 +266,7 @@ export const projects: ProjectCaseStudy[] = [
     accent: "sage",
     hero: "/assets/projects/riceguardai/drone-inference.webp",
     previewVideo: '/assets/projects/riceguardai/preview.mp4',
+    mobilePreviewVideo: '/assets/projects/riceguardai/preview-mobile.mp4',
     heroAlt: "Drone-captured rice field frame with RiceGuardAI segmentation predictions",
     stack: [
       "Python",
@@ -309,9 +354,9 @@ export const projects: ProjectCaseStudy[] = [
     slug: "property-data-operations",
     title: "Property Data Operations",
     shortTitle: "Property Data",
-    subtitle: "Source discovery, collection, validation, and enrichment",
+    subtitle: "Python web scraping and county record checks",
     summary:
-      "A data-operations workflow for researching county sources, tracking field completeness, cleaning records, deduplicating leads, and producing auditable exports.",
+      "I use Python scripts to collect public records, check for missing fields and remove duplicate entries before export.",
     category: "Data engineering",
     role: "Data automation developer",
     year: "2026",
@@ -320,7 +365,7 @@ export const projects: ProjectCaseStudy[] = [
     accent: "blue",
     hero: "/assets/projects/property-data/source-audit.webp",
     heroAlt: "Public-safe property data source audit derived from the working project files",
-    stack: ["Python", "CSV/XLSX", "Data audit", "Web research", "Deduplication", "Google Apps Script"],
+    stack: ["Python", "Web scraping", "CSV/XLSX", "Data audit", "Web research", "Deduplication", "Google Apps Script"],
     links: [],
     metrics: [
       { value: "101", label: "county sources researched" },
@@ -328,9 +373,9 @@ export const projects: ProjectCaseStudy[] = [
       { value: "96", label: "free sources identified" },
     ],
     challenge:
-      "County and state sources expose different fields, formats, access patterns, and historical depth. A downloaded file is not useful unless its provenance and completeness are known.",
+      "An auction list can look like a complete county roll even when it covers only a subset of properties.",
     approach: [
-      "Built source manifests and difficulty classifications before collecting records.",
+      "I record the source and coverage of each file. My scripts flag missing fields and placeholder addresses so I can review them before exporting to CSV or Excel.",
       "Added checks for missing fields, placeholder addresses, historical sale coverage, and source-specific gaps.",
       "Created enrichment, deduplication, progress logging, and CRM-ready export steps for related lead datasets.",
     ],

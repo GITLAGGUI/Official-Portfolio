@@ -14,9 +14,9 @@ export function ToolIcon({ tool }: { tool: Tool }) {
 }
 export default function ToolsStrip({ compact = false, featured = false }: { compact?: boolean; featured?: boolean }) {
   const ref = useRef<HTMLElement>(null); const active = useMotionVisibility(ref);
-  const names = ['Codex', 'Claude Code', 'Google Antigravity', 'n8n', 'React', 'Next.js', 'TypeScript', 'Python', 'Supabase', 'Docker', 'VS Code', 'FFmpeg', 'Three.js', 'OpenSEO'];
+  const names = ['Python', 'Zeek', 'React', 'Next.js', 'TypeScript', 'n8n', 'Codex', 'Claude Code', 'Google Antigravity', 'Supabase', 'Docker', 'VS Code', 'FFmpeg', 'Three.js', 'OpenSEO'];
   return <section ref={ref} className={`tools-strip ${compact ? 'tools-strip--compact' : ''} ${featured ? 'tools-strip--featured' : ''}`} aria-label="Tools I work with">
-    {featured && <Link to="/tools" className="tools-strip__intro"><span>THE WORKBENCH</span><strong>Tools I work with <FiArrowUpRight /></strong></Link>}
+    {featured && <Link to="/tools" className="tools-strip__intro"><span>~/tools</span><strong>Tools I work with <FiArrowUpRight /></strong></Link>}
     {!compact && <div className="section-top"><h2>Inside my toolkit</h2><Link to="/tools">All tools <FiArrowUpRight /></Link></div>}
     <div className={`tools-marquee ${active ? 'is-moving' : ''}`}><div className="tools-marquee-track">{[false, true].map((clone) => <div className="tools-marquee-group" key={String(clone)} aria-hidden={clone || undefined}>{names.map((name) => { const tool = tools.find((item) => item.name === name)!; return <Link to={`/tools?q=${encodeURIComponent(name)}`} tabIndex={clone ? -1 : 0} key={name}><ToolIcon tool={tool} /><span>{name}</span></Link>; })}</div>)}</div></div>
   </section>;

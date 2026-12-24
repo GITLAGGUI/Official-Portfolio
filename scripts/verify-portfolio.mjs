@@ -72,6 +72,17 @@ for (const tool of tools) {
 }
 const slugs = new Set(projects.map((project) => project.slug));
 assert.equal(slugs.size, projects.length, 'Project slugs must be unique');
+for (const item of [...capabilities, ...tools]) {
+  if (item.project) assert.ok(slugs.has(item.project), `Unknown project link: ${item.project}`);
+}
+const security = projects.filter((project) => project.category === 'Security');
+for (const slug of ['bug-bounty', 'team-404']) {
+  const project = security.find((item) => item.slug === slug);
+  assert.ok(project, `Missing security project: ${slug}`);
+  assert.deepEqual(project.links, [], 'Private reports must stay off public project pages');
+  assert.ok(tools.some((tool) => tool.category === 'Security' && tool.project === slug));
+}
+assert.ok(tools.some((tool) => tool.name === 'Web scraping' && tool.project === 'property-data-operations'));
 let imageCount = 0;
 for (const project of projects) {
   if (project.previewVideo) assert.ok(fs.existsSync(path.join('public', project.previewVideo)), `Missing motion preview: ${project.slug}`);
@@ -104,7 +115,8 @@ for (const project of projects) for (const video of project.videos ?? []) {
 const detailSource = fs.readFileSync('src/pages/CaseStudyPage.tsx', 'utf8');
 const detailBody = detailSource.slice(detailSource.indexOf('export default function'));
 const makeDetail = (records, slug) => compile(`
-  import { useState } from 'react';
+  import { useEffect, useRef, useState } from 'react';
+  const useMotionState = () => ({ visible: false, autoplay: false });
   import { FiArrowLeft, FiArrowRight, FiExternalLink, FiCode, FiFolder } from 'react-icons/fi';
   import { SiMarkdown } from 'react-icons/si';
   const projects = ${JSON.stringify(records)};
@@ -135,6 +147,13 @@ for (const count of [1, 2, 3, 4, 5]) {
 }
 
 const leadmapsDetail = renderToStaticMarkup(React.createElement(makeDetail(projects, 'leadmaps')));
+const bountyDetail = renderToStaticMarkup(React.createElement(makeDetail(projects, 'bug-bounty')));
+assert.match(bountyDetail, /Red teaming/);
+assert.match(bountyDetail, /redacted evidence/);
+const teamDetail = renderToStaticMarkup(React.createElement(makeDetail(projects, 'team-404')));
+assert.match(teamDetail, /Threat hunting/);
+assert.match(teamDetail, /Operation False Assurance/);
+assert.match(teamDetail, /executive report/);
 assert.match(leadmapsDetail, /leadmaps\/demo\.mp4/);
 assert.doesNotMatch(leadmapsDetail, /leadmaps-v11/);
 assert.match(leadmapsDetail, /aria-label="Project evidence"/);

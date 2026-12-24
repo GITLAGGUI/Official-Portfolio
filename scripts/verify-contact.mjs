@@ -18,15 +18,20 @@ await assert.rejects(() => load(async () => { throw new Error('offline'); })(val
 
 // Exercise the real form handler and its rendered success dialog state without sending email.
 const page = ts.transpileModule(fs.readFileSync('src/pages/ContactPage.tsx', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+const catalog = {};
+new Function('exports', ts.transpileModule(fs.readFileSync('src/data/capabilities.ts', 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText)(catalog);
 async function formCase(accept) {
   const states = []; let cursor = 0; let reset = false;
   const react = { useState: (initial) => { const index = cursor++; if (!(index in states)) states[index] = initial; return [states[index], (value) => { states[index] = value; }]; } };
-  const dependencies = (name) => name === 'react' ? react : name === 'react-router-dom' ? { useSearchParams: () => [new URLSearchParams()] } : name.includes('sendEmail') ? { sendEmail: async () => { if (!accept) throw new Error('provider rejected'); } } : name.includes('Dialog') ? { default: 'dialog' } : require(name);
+  const dependencies = (name) => name === '../data/capabilities' ? catalog : name === 'react' ? react : name === 'react-router-dom' ? { useSearchParams: () => [new URLSearchParams()] } : name.includes('sendEmail') ? { sendEmail: async () => { if (!accept) throw new Error('provider rejected'); } } : name.includes('Dialog') ? { default: 'dialog' } : require(name);
   const exports = {};
   const Form = class { get(key) { return ({ name: values.name, email: values.email, project: values.subject, details: values.message })[key] ?? ''; } };
   new Function('require', 'exports', 'FormData', page)(dependencies, exports, Form);
   const find = (element, predicate) => { if (!element || typeof element !== 'object') return; if (predicate(element)) return element; for (const child of [element.props?.children].flat(Infinity)) { const match = find(child, predicate); if (match) return match; } };
   const tree = exports.default(); const form = find(tree, (node) => node.type === 'form');
+  assert.ok(find(form, node => node.type === 'option' && node.props.children === 'Web & API security'));
   await form.props.onSubmit({ preventDefault() {}, currentTarget: { reset() { reset = true; } } });
   cursor = 0; const updated = exports.default(); const dialog = find(updated, (node) => node.props?.title === 'Message sent');
   assert.equal(dialog.props.open, accept); assert.equal(reset, accept);

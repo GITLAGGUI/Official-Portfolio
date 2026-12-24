@@ -10,6 +10,8 @@ import './portfolio-refinements.css';
 import './portrait-studio.css';
 import './studio-loader.css';
 import './mobile-polish.css';
+import './terminal.css';
+import './workstation.css';
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
