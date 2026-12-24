@@ -126,7 +126,7 @@
   .console-controls { font-size:11px; gap:17px; }
 }
 @container (max-width:440px) {
-  .rig { transform:translate(-50%,-50%) scale(calc(var(--fit,0) * 1.1)); }
+  .rig { transform:translate(-50%,-50%) scale(calc(var(--fit,0) * 1.07)); }
   .home-page .home-hero__copy { justify-self:start; padding-left:5%; }
   .home-page .hero-actions { gap:25px; }
   .home-page .hero-actions a { font-size:14px; }
